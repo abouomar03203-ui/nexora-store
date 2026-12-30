@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXORA Admin</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0b0b;color:#f5f3ed;font:15px Arial,sans-serif}
+header{padding:20px 6%;border-bottom:1px solid #333;display:flex;justify-content:space-between;align-items:center}
+.logo{color:#d4af37;font-size:24px;font-weight:900;letter-spacing:4px}
+main{max-width:1000px;margin:32px auto;padding:0 16px}.box{background:#151515;border:1px solid #333;border-radius:8px;padding:22px;margin-bottom:20px}
+h1{margin:0 0 12px}h2{color:#d4af37;margin:0 0 16px}label{display:block;color:#ccc;font-size:13px;margin:12px 0 6px}
+input,textarea{width:100%;padding:12px;background:#090909;border:1px solid #444;color:white;border-radius:4px}
+textarea{min-height:75px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{padding:12px 16px;border:0;border-radius:4px;font-weight:bold;cursor:pointer}.gold{background:#d4af37;color:#111}.dark{background:#292929;color:white;border:1px solid #555}.red{background:#632929;color:white}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.muted,.status{color:#aaa;font-size:13px;line-height:1.5}
+.item{display:grid;grid-template-columns:70px 1fr auto;gap:12px;align-items:center;border-top:1px solid #333;padding:12px 0}
+.item img{width:70px;height:70px;object-fit:cover;background:#222}.item small{display:block;color:#aaa;margin-top:6px}
+.hidden{display:none!important}#login{max-width:430px;margin:65px auto}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.item{grid-template-columns:55px 1fr}.item img{width:55px;height:55px}.item .row{grid-column:1/-1}}
+</style></head>
+<body>
+<header><div class="logo">NEXORA <small style="font-size:11px;letter-spacing:1px">ADMIN</small></div><span id="identity" class="muted">Secure dashboard</span></header>
+<main>
+<section id="login" class="box"><h1>Admin Login</h1><p class="muted">Sign in with the NEXORA administrator account.</p>
+<form id="loginForm"><label>Email</label><input id="email" type="email" value="Abouomar03203@gmail.com" required><label>Password</label><input id="password" type="password" required><div class="row"><button class="gold">Sign in</button></div></form><p id="loginStatus" class="status"></p></section>
+<div id="dashboard" class="hidden">
+<section class="box"><h1>Product Management</h1><p class="muted">Add products, upload photos, set prices and manage stock.</p>
+<form id="productForm"><input id="pid" type="hidden">
+<div class="grid"><div><label>Product name *</label><input id="name" required></div><div><label>Price (USD) *</label><input id="price" type="number" min="0" step=".01" required></div><div><label>Category</label><input id="category" placeholder="Electronics, Fashion..."></div><div><label>Stock quantity *</label><input id="stock" type="number" min="0" step="1" value="0" required></div></div>
+<label>Description</label><textarea id="description"></textarea><label>Product photo</label><input id="photo" type="file" accept="image/*">
+<p id="photoNote" class="muted">Choose a photo from your device. Uploads to the products storage bucket.</p>
+<div class="row"><button id="save" class="gold">Save product</button><button id="clear" type="button" class="dark">Clear</button></div><p id="formStatus" class="status"></p></form></section>
+<section class="box"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><h2>Products</h2><button id="refresh" class="dark">Refresh</button></div><div id="products"><p class="muted">Loading...</p></div></section>
+<div class="row"><button id="logout" class="dark">Sign out</button><a href="./" style="color:#d4af37;align-self:center">Open storefront</a></div>
+</div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const URL="https://iddrcvzvmqyxfhsgxrxr.supabase.co";
+const KEY="sb_publishable_-teR1Bv0ikwRjErHNwigXA_tESzucab";
+const ADMIN="abouomar03203@gmail.com",BUCKET="products";
+const db=supabase.createClient(URL,KEY);
+const $=id=>document.getElementById(id);
+let imageUrl="",productCache=[];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const isAdmin=u=>u&&(u.email||"").toLowerCase()===ADMIN;
+function showError(id,e){$(id).textContent=e?.message||String(e)}
+async function showSession(){
+ const {data:{session}}=await db.auth.getSession();
+ if(session&&isAdmin(session.user)){openDashboard(session.user)}else{if(session)await db.auth.signOut();$("login").classList.remove("hidden");$("dashboard").classList.add("hidden")}
+}
+function openDashboard(user){$("login").classList.add("hidden");$("dashboard").classList.remove("hidden");$("identity").textContent=user.email;loadProducts()}
+$("loginForm").onsubmit=async e=>{e.preventDefault();$("loginStatus").textContent="Signing in...";
+ const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+ if(error){showError("loginStatus",error);return}
+ if(!isAdmin(data.user)){await db.auth.signOut();$("loginStatus").textContent="This account is not the NEXORA admin.";return}
+ openDashboard(data.user);
+};
+db.auth.onAuthStateChange((_event,session)=>{if(session&&isAdmin(session.user))openDashboard(session.user);else if(!session){$("dashboard").classList.add("hidden");$("login").classList.remove("hidden")}});
+function resetForm(){$("productForm").reset();$("pid").value="";$("stock").value=0;imageUrl="";$("photoNote").textContent="Choose a photo from your device."; $("save").textContent="Save product";$("formStatus").textContent=""}
+$("clear").onclick=resetForm;
+async function upload(file){
+ const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
+ const path=Date.now()+"-"+Math.random().toString(36).slice(2,9)+"."+ext;
+ const {error}=await db.storage.from(BUCKET).upload(path,file,{contentType:file.type||"image/jpeg"});
+ if(error)throw error;return db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+}
+$("productForm").onsubmit=async e=>{e.preventDefault();$("save").disabled=true;$("formStatus").textContent="Saving...";
+ try{
+  const {data:{user}}=await db.auth.getUser();if(!isAdmin(user))throw Error("Please sign in with the admin account.");
+  if($("photo").files[0])imageUrl=await upload($("photo").files[0]);
+  const record={name:$("name").value.trim(),price:Number($("price").value),category:$("category").value.trim()||"General",stock:Number($("stock").value),description:$("description").value.trim(),image_url:imageUrl,active:true};
+  if(!record.name||record.price<0||!Number.isFinite(record.price)||!Number.isInteger(record.stock)||record.stock<0)throw Error("Check product name, price and stock.");
+  const id=$("pid").value;const result=id?await db.from("products").update(record).eq("id",id):await db.from("products").insert(record);
+  if(result.error)throw result.error;$("formStatus").textContent="Product saved successfully.";resetForm();loadProducts();
+ }catch(err){showError("formStatus",err)}finally{$("save").disabled=false}
+};
+async function loadProducts(){
+ $("products").innerHTML='<p class="muted">Loading...</p>';
+ const {data,error}=await db.from("products").select("*").order("created_at",{ascending:false});
+ if(error){$("products").textContent="Could not load: "+error.message;return}
+ productCache=data||[];if(!productCache.length){$("products").innerHTML='<p class="muted">No products yet. Add your first product above.</p>';return}
+ $("products").innerHTML=productCache.map(p=>`<article class="item"><img src="${esc(p.image_url)}" alt=""><div><b>${esc(p.name)}</b><small>$${Number(p.price).toFixed(2)} · Stock: ${p.stock} · ${esc(p.category)} · ${p.active?"Active":"Hidden"}</small></div><div class="row"><button class="dark" onclick="editProduct('${p.id}')">Edit</button><button class="red" onclick="deleteProduct('${p.id}')">Delete</button></div></article>`).join("");
+}
+window.editProduct=id=>{const p=productCache.find(x=>x.id===id);if(!p)return;$("pid").value=p.id;$("name").value=p.name;$("price").value=p.price;$("category").value=p.category||"";$("stock").value=p.stock;$("description").value=p.description||"";imageUrl=p.image_url||"";$("photoNote").textContent=imageUrl?"Current image saved. Select a new file to replace it.":"No current image."; $("save").textContent="Update product";window.scrollTo({top:0,behavior:"smooth"})};
+window.deleteProduct=async id=>{if(!confirm("Delete this product?"))return;const {error}=await db.from("products").delete().eq("id",id);if(error){alert(error.message);return}loadProducts()};
+$("refresh").onclick=loadProducts;$("logout").onclick=()=>db.auth.signOut();showSession();
+</script></body></html>
