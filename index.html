@@ -1,260 +1,90 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b0b0b">
-<title>NEXORA | Your World. One Shop.</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0b0b"><title>NEXORA | Your World. One Shop.</title>
 <style>
-:root{--black:#0b0b0b;--gold:#d4af37;--cream:#f5f3ed;--gray:#999;--panel:#151515;--line:#292929}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--black);color:var(--cream);font-family:Arial,sans-serif}
-a{text-decoration:none;color:inherit}button,input{font:inherit}
-header{height:78px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #242424;position:sticky;top:0;z-index:20;background:#0b0b0bf2;backdrop-filter:blur(12px)}
-.logo{color:var(--gold);font-size:26px;font-weight:900;letter-spacing:4px}
-nav{display:flex;gap:26px;color:#ccc;font-size:14px}nav a:hover{color:var(--gold)}
-.header-actions{display:flex;align-items:center;gap:10px}
-.header-btn{border:1px solid var(--gold);background:transparent;color:var(--gold);padding:10px 14px;border-radius:4px;cursor:pointer}
-.header-btn:hover{background:var(--gold);color:#111}
-.cart-badge{display:inline-grid;place-items:center;background:var(--gold);color:#111;border-radius:50%;min-width:20px;height:20px;font-size:12px;font-weight:bold;margin-left:5px;padding:0 5px}
-.hero{min-height:490px;display:flex;align-items:center;padding:70px 9%;background:radial-gradient(ellipse at 80% 50%,#59471d55,transparent 48%),linear-gradient(120deg,#0b0b0b,#17140c)}
-.hero-content{max-width:650px}.tag{color:var(--gold);letter-spacing:4px;font-size:12px;margin-bottom:25px}
-.hero h1{font-size:clamp(46px,7vw,80px);line-height:1.08;margin-bottom:22px}.hero h1 span{color:var(--gold)}
-.hero p{color:#aaa;line-height:1.8;max-width:450px;margin-bottom:30px}
-.gold-btn{display:inline-block;background:var(--gold);color:#111;padding:14px 25px;font-weight:bold;border:0;border-radius:3px;cursor:pointer}
-.gold-btn:hover{background:#f0d36d}
-.section{padding:65px 7%}.section-title{font-size:29px;margin-bottom:10px}.section-sub{color:var(--gray);margin-bottom:28px}
-.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.category{padding:25px 15px;background:var(--panel);border:1px solid var(--line);text-align:center;cursor:pointer;transition:.25s;border-radius:5px}
-.category:hover{border-color:var(--gold);transform:translateY(-4px)}.category .emoji{font-size:29px;display:block;margin-bottom:10px}.category h3{font-size:14px;font-weight:500}
-.search{width:100%;max-width:400px;padding:13px;background:#171717;border:1px solid #444;color:white;margin:4px 0 28px;border-radius:3px;outline:none}
-.search:focus,input:focus{border-color:var(--gold)}
-.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.product{background:var(--panel);border:1px solid var(--line);border-radius:5px;overflow:hidden;transition:.25s}
-.product:hover{border-color:var(--gold);transform:translateY(-4px)}
-.product img{width:100%;height:205px;object-fit:cover;background:#222}
-.product-info{padding:16px}.product-info small{color:var(--gold)}.product-info h3{margin:10px 0;font-size:16px;min-height:36px}
-.price{color:var(--gold);font-size:19px;font-weight:bold;margin-bottom:14px}
-.quantity{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
-.quantity button,.qty-control button{width:34px;height:32px;background:#242424;color:var(--gold);border:1px solid #49412b;cursor:pointer;border-radius:3px;font-size:18px}
-.quantity span{min-width:22px;text-align:center}
-.add-btn{width:100%;padding:12px;background:transparent;border:1px solid var(--gold);color:var(--gold);cursor:pointer}
-.add-btn:hover{background:var(--gold);color:#111}
-footer{border-top:1px solid var(--line);padding:40px 7%;text-align:center;color:#888}
-footer strong{color:var(--gold);letter-spacing:3px;font-size:22px;display:block;margin-bottom:12px}
-.overlay{position:fixed;inset:0;background:#000b;z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
-.overlay.open{display:flex}
-.modal{background:#121212;border:1px solid #51431b;width:min(620px,100%);max-height:90vh;overflow:auto;padding:24px;border-radius:8px;box-shadow:0 20px 70px #000}
-.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
-.modal-head h2{color:var(--gold);font-size:23px}
-.close{background:transparent;border:0;color:#aaa;font-size:27px;cursor:pointer}
-.cart-row{display:grid;grid-template-columns:65px 1fr auto;gap:12px;align-items:center;border-bottom:1px solid #292929;padding:13px 0}
-.cart-row img{width:65px;height:60px;object-fit:cover;border-radius:4px}
-.cart-row h4{font-size:14px;margin-bottom:6px}.muted{color:#999;font-size:12px}
-.qty-control{display:flex;align-items:center;gap:8px;margin-top:7px}.qty-control button{width:27px;height:26px;font-size:15px}
-.remove{border:0;background:transparent;color:#d77;cursor:pointer;font-size:12px;margin-top:5px}
-.row-price{color:var(--gold);font-weight:bold;white-space:nowrap}
-.cart-total{display:flex;justify-content:space-between;margin:20px 0;font-size:20px}.cart-total strong{color:var(--gold)}
-.checkout-fields{display:grid;gap:10px;margin:16px 0}
-.checkout-fields input,.auth-form input{width:100%;padding:12px;background:#090909;border:1px solid #444;color:white;border-radius:4px}
-.full{width:100%;text-align:center}.empty{text-align:center;color:#aaa;padding:30px 0}
-.auth-actions{display:grid;gap:10px}.auth-btn{width:100%;padding:13px;border:1px solid #555;background:#1b1b1b;color:#fff;cursor:pointer;border-radius:4px}
-.auth-btn.google{border-color:#777}.auth-btn.facebook{background:#173b70;border-color:#173b70}
-.auth-form{display:grid;gap:10px;margin-top:18px}.auth-note{font-size:12px;color:#999;line-height:1.6;margin-top:15px}
-.user-label{color:var(--gold);font-size:12px;max-width:125px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--gold);color:#111;padding:12px 18px;border-radius:4px;z-index:100;font-weight:bold;display:none;max-width:90%;text-align:center}
-@media(max-width:900px){.products{grid-template-columns:repeat(3,1fr)}nav{gap:14px}}
-@media(max-width:650px){header{padding:0 4%;height:70px}.logo{font-size:20px;letter-spacing:2px}nav{display:none}.header-actions{gap:6px}.header-btn{padding:9px 10px;font-size:12px}.hero{min-height:420px;padding:55px 7%}.products{grid-template-columns:repeat(2,1fr);gap:10px}.product img{height:145px}.product-info{padding:11px}.product-info h3{font-size:14px}.section{padding:48px 5%}.categories{gap:9px}.category{padding:19px 8px}.cart-row{grid-template-columns:52px 1fr auto;gap:8px}.cart-row img{width:52px;height:52px}}
-@media(max-width:380px){.products{grid-template-columns:1fr}.product img{height:190px}}
+:root{--bg:#0b0b0b;--panel:#151515;--gold:#d4af37;--text:#f5f3ed;--muted:#999;--line:#303030}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+button,input{font:inherit}a{color:inherit;text-decoration:none}
+header{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #292929;position:sticky;top:0;background:#0b0b0bf2;backdrop-filter:blur(12px);z-index:10}
+.logo{color:var(--gold);font-weight:900;font-size:25px;letter-spacing:4px}nav{display:flex;gap:25px;color:#ccc;font-size:14px}nav a:hover{color:var(--gold)}
+.head-actions{display:flex;align-items:center;gap:9px}.head-actions button{background:transparent;border:1px solid var(--gold);color:var(--gold);padding:10px 13px;border-radius:4px;cursor:pointer}
+#signedEmail{font-size:11px;color:var(--gold);max-width:125px;overflow:hidden;text-overflow:ellipsis}
+.hero{min-height:460px;padding:75px 9%;display:flex;align-items:center;background:radial-gradient(ellipse at 80% 50%,#59471d55,transparent 48%),linear-gradient(120deg,#0b0b0b,#17140c)}
+.hero>div{max-width:650px}.eyebrow{color:var(--gold);letter-spacing:4px;font-size:12px;margin-bottom:24px}.hero h1{font-size:clamp(46px,7vw,78px);line-height:1.06;margin:0 0 20px}.hero h1 span{color:var(--gold)}
+.hero p{max-width:460px;color:#aaa;line-height:1.8;margin:0 0 28px}.gold{background:var(--gold);color:#111;border:0;padding:14px 23px;font-weight:bold;border-radius:3px;cursor:pointer}.gold:hover{background:#f0d36d}
+section.content{padding:58px 7%}.section-title{font-size:28px;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 25px;font-size:14px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.cat{background:var(--panel);border:1px solid var(--line);padding:23px 12px;text-align:center;border-radius:5px;cursor:pointer}.cat:hover{border-color:var(--gold)}.cat b{display:block;font-size:14px;font-weight:500;margin-top:9px}.cat span{font-size:27px}
+.search{width:min(420px,100%);padding:13px;background:#151515;border:1px solid #444;color:white;border-radius:4px;margin:0 0 22px}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}.product{background:var(--panel);border:1px solid var(--line);border-radius:5px;overflow:hidden}.product img{width:100%;height:195px;object-fit:cover;background:#222}.pinfo{padding:15px}.pinfo small{color:var(--gold)}.pinfo h3{font-size:16px;min-height:36px;margin:9px 0}.price{font-size:19px;color:var(--gold);font-weight:bold;margin:0 0 8px}.stock{font-size:12px;color:#aaa;margin-bottom:12px}
+.qty{display:flex;justify-content:space-between;align-items:center;margin:12px 0}.qty button,.cartqty button{width:32px;height:30px;background:#242424;color:var(--gold);border:1px solid #514525;border-radius:3px;cursor:pointer;font-size:18px}.add{width:100%;padding:11px;background:transparent;border:1px solid var(--gold);color:var(--gold);cursor:pointer}.add:hover{background:var(--gold);color:#111}.add:disabled{opacity:.4;cursor:not-allowed}
+footer{border-top:1px solid var(--line);padding:38px 7%;text-align:center;color:#888}footer b{display:block;color:var(--gold);font-size:22px;letter-spacing:3px;margin-bottom:10px}
+.overlay{display:none;position:fixed;inset:0;background:#000c;z-index:30;align-items:center;justify-content:center;padding:15px}.overlay.show{display:flex}.modal{width:min(610px,100%);max-height:92vh;overflow:auto;background:#121212;border:1px solid #57471e;border-radius:8px;padding:23px}
+.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modalhead h2{color:var(--gold);font-size:22px;margin:0}.close{border:0;background:none;color:#aaa;font-size:27px;cursor:pointer}
+.field{width:100%;padding:12px;background:#090909;color:white;border:1px solid #444;border-radius:4px;margin:6px 0}.field:focus,.search:focus{outline:none;border-color:var(--gold)}
+.authbtn{width:100%;padding:13px;border:1px solid #555;background:#1c1c1c;color:white;border-radius:4px;cursor:pointer;margin:5px 0}.facebook{background:#173b70;border-color:#173b70}
+.authnote{font-size:12px;color:#999;line-height:1.6;margin-top:12px}.cartrow{display:grid;grid-template-columns:62px 1fr auto;gap:11px;align-items:center;padding:12px 0;border-bottom:1px solid #303030}.cartrow img{width:62px;height:58px;object-fit:cover;border-radius:3px}.cartrow h4{margin:0 0 5px;font-size:14px}.muted{font-size:12px;color:#999}.cartqty{display:flex;align-items:center;gap:8px;margin-top:7px}.cartqty button{width:26px;height:25px;font-size:15px}.remove{border:0;background:none;color:#d88;font-size:12px;cursor:pointer;margin-top:4px}.lineprice{color:var(--gold);font-weight:bold;white-space:nowrap}.total{display:flex;justify-content:space-between;font-size:20px;margin:20px 0}.total b{color:var(--gold)}.empty{text-align:center;padding:30px;color:#aaa}.toast{display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--gold);color:#111;padding:12px 18px;border-radius:4px;z-index:60;font-weight:bold}
+@media(max-width:900px){.products{grid-template-columns:repeat(3,1fr)}}@media(max-width:650px){header{padding:0 4%;height:68px}.logo{font-size:20px;letter-spacing:2px}nav{display:none}.head-actions{gap:5px}.head-actions button{padding:9px;font-size:12px}.hero{min-height:390px;padding:55px 7%}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}section.content{padding:45px 5%}.product img{height:145px}.pinfo{padding:11px}.pinfo h3{font-size:14px}.categories{gap:8px}.cat{padding:18px 7px}.cartrow{grid-template-columns:50px 1fr auto}.cartrow img{width:50px;height:50px}}
+@media(max-width:370px){.products{grid-template-columns:1fr}.product img{height:185px}}
 </style>
 </head>
 <body>
 <header>
-  <a href="#" class="logo">NEXORA</a>
-  <nav><a href="#">Home</a><a href="#categories">Categories</a><a href="#products">Products</a><a href="#contact">Contact</a></nav>
-  <div class="header-actions">
-    <span class="user-label" id="userLabel"></span>
-    <button class="header-btn" id="accountButton" onclick="openAuth()">Login</button>
-    <button class="header-btn" onclick="openCart()">🛒 Shop <span class="cart-badge" id="cartCount">0</span></button>
-  </div>
+<a class="logo" href="#">NEXORA</a>
+<nav><a href="#">Home</a><a href="#categories">Categories</a><a href="#products">Products</a><a href="#contact">Contact</a></nav>
+<div class="head-actions"><span id="signedEmail"></span><button id="accountBtn" onclick="openAuth()">Login</button><button onclick="openCart()">🛒 Shop <span id="cartCount">0</span></button></div>
 </header>
-
-<section class="hero"><div class="hero-content">
-  <div class="tag">WELCOME TO NEXORA</div>
-  <h1>Your World.<br><span>One Shop.</span></h1>
-  <p>Discover everything you love in one place. Explore premium products, great choices and a shopping experience made for you.</p>
-  <a href="#products" class="gold-btn">EXPLORE COLLECTION</a>
+<section class="hero"><div><div class="eyebrow">WELCOME TO NEXORA</div><h1>Your World.<br><span>One Shop.</span></h1><p>Discover everything you love in one place. Explore premium products, great choices and a shopping experience made for you.</p><a href="#products" class="gold">EXPLORE COLLECTION</a></div></section>
+<section class="content" id="categories"><h2 class="section-title">Explore Categories</h2><p class="sub">Everything you need, all in one destination.</p><div class="categories">
+<div class="cat" onclick="filterCategory('Electronics')"><span>📱</span><b>Electronics</b></div><div class="cat" onclick="filterCategory('Fashion')"><span>👕</span><b>Fashion</b></div><div class="cat" onclick="filterCategory('Home')"><span>🏠</span><b>Home & Living</b></div><div class="cat" onclick="filterCategory('Gaming')"><span>🎮</span><b>Gaming</b></div>
 </div></section>
+<section class="content" id="products"><h2 class="section-title">Our Products</h2><p class="sub">Choose your products and add them to your shop.</p><input id="search" class="search" placeholder="Search products..." oninput="renderProducts()"><div id="productList" class="products"><p class="sub">Loading products...</p></div></section>
+<footer id="contact"><b>NEXORA</b>Your World. One Shop.<p>© 2026 NEXORA. All rights reserved.</p></footer>
 
-<section class="section" id="categories">
-  <h2 class="section-title">Explore Categories</h2><p class="section-sub">Everything you need, all in one destination.</p>
-  <div class="categories">
-    <div class="category" onclick="filterProducts('Electronics')"><span class="emoji">📱</span><h3>Electronics</h3></div>
-    <div class="category" onclick="filterProducts('Fashion')"><span class="emoji">👕</span><h3>Fashion</h3></div>
-    <div class="category" onclick="filterProducts('Home')"><span class="emoji">🏠</span><h3>Home & Living</h3></div>
-    <div class="category" onclick="filterProducts('Gaming')"><span class="emoji">🎮</span><h3>Gaming</h3></div>
-  </div>
-</section>
-
-<section class="section" id="products">
-  <h2 class="section-title">Featured Products</h2><p class="section-sub">Choose your products and add them to your shop.</p>
-  <input class="search" type="search" id="search" placeholder="Search products..." oninput="renderProducts()">
-  <div class="products" id="productList"></div>
-</section>
-
-<footer id="contact"><strong>NEXORA</strong><p>Your World. One Shop.</p><p style="margin-top:12px">© 2026 NEXORA. All rights reserved.</p></footer>
-
-<div class="overlay" id="cartOverlay" onclick="overlayClose(event,'cartOverlay')">
-  <div class="modal">
-    <div class="modal-head"><h2>Your Shopping Cart</h2><button class="close" onclick="closeModal('cartOverlay')">&times;</button></div>
-    <div id="cartItems"></div>
-    <div id="cartCheckout" style="display:none">
-      <div class="cart-total"><span>Total</span><strong id="cartTotal">$0.00</strong></div>
-      <div class="checkout-fields">
-        <input id="customerName" placeholder="Your name" autocomplete="name">
-        <input id="customerPhone" placeholder="Phone number" type="tel" autocomplete="tel">
-        <input id="customerAddress" placeholder="Delivery address (optional)" autocomplete="street-address">
-      </div>
-      <button class="gold-btn full" onclick="checkoutWhatsApp()">ORDER ALL VIA WHATSAPP</button>
-      <p class="auth-note">Your order will open in WhatsApp as a ready message. Press Send in WhatsApp to submit it.</p>
-    </div>
-  </div>
-</div>
-
-<div class="overlay" id="authOverlay" onclick="overlayClose(event,'authOverlay')">
-  <div class="modal">
-    <div class="modal-head"><h2 id="authTitle">Welcome to NEXORA</h2><button class="close" onclick="closeModal('authOverlay')">&times;</button></div>
-    <div id="authContent">
-      <div class="auth-actions">
-        <button class="auth-btn google" onclick="oauthLogin('google')">Continue with Google</button>
-        <button class="auth-btn facebook" onclick="oauthLogin('facebook')">Continue with Facebook</button>
-      </div>
-      <form class="auth-form" onsubmit="emailLogin(event)">
-        <input id="authEmail" type="email" placeholder="Email address" required autocomplete="email">
-        <input id="authPassword" type="password" placeholder="Password (minimum 6 characters)" required minlength="6" autocomplete="current-password">
-        <button class="gold-btn full" type="submit">LOGIN WITH EMAIL</button>
-        <button class="auth-btn" type="button" onclick="emailSignup()">CREATE ACCOUNT</button>
-      </form>
-      <p class="auth-note" id="authMessage">Sign-in providers require your own Supabase project settings. See the setup note below this file before enabling customer login.</p>
-    </div>
-  </div>
-</div>
+<div class="overlay" id="authOverlay"><div class="modal"><div class="modalhead"><h2>Welcome to NEXORA</h2><button class="close" onclick="closeOverlay('authOverlay')">×</button></div>
+<p class="sub">Sign in or create an account to continue shopping.</p>
+<button class="authbtn" onclick="oauth('google')">Continue with Google</button><button class="authbtn facebook" onclick="oauth('facebook')">Continue with Facebook</button>
+<form id="loginForm"><input class="field" id="email" type="email" placeholder="Email address" required><input class="field" id="password" type="password" placeholder="Password (at least 6 characters)" minlength="6" required><button class="gold" style="width:100%;margin-top:8px">Sign in</button></form>
+<button class="authbtn" onclick="signup()">Create account with email</button><p class="authnote" id="authStatus">Google and Facebook sign-in must first be enabled in Supabase Authentication settings. Email sign-in works after an account is created.</p>
+</div></div>
+<div class="overlay" id="cartOverlay"><div class="modal"><div class="modalhead"><h2>Your Shopping Cart</h2><button class="close" onclick="closeOverlay('cartOverlay')">×</button></div><div id="cartItems"></div><div id="checkout" style="display:none"><div class="total"><span>Total</span><b id="total">$0.00</b></div><input class="field" id="buyerName" placeholder="Your name"><input class="field" id="buyerPhone" placeholder="Phone number"><input class="field" id="buyerAddress" placeholder="Delivery address (optional)"><button class="gold" style="width:100%" onclick="sendWhatsApp()">ORDER ALL VIA WHATSAPP</button><p class="authnote">WhatsApp opens with the full order ready. You must press Send in WhatsApp.</p></div></div></div>
 <div class="toast" id="toast"></div>
-
-<!-- Supabase client library. Authentication is activated after adding your project's public URL and anon key below. -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-// STORE SETTINGS
-const WHATSAPP_NUMBER = "96176378755"; // NEXORA order number in international format, without +
-const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_PUBLIC_KEY";
-
-// Replace these sample products with your real products when ready.
-const products = [
-  {id:1,name:"Wireless Headphones",category:"Electronics",price:35,image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600"},
-  {id:2,name:"Smart Watch",category:"Electronics",price:55,image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600"},
-  {id:3,name:"Modern Sneakers",category:"Fashion",price:45,image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"},
-  {id:4,name:"Gaming Controller",category:"Gaming",price:40,image:"https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=600"},
-  {id:5,name:"Desk Lamp",category:"Home",price:25,image:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600"},
-  {id:6,name:"Camera",category:"Electronics",price:120,image:"https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600"},
-  {id:7,name:"Classic Sunglasses",category:"Fashion",price:20,image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600"},
-  {id:8,name:"Gaming Headset",category:"Gaming",price:50,image:"https://images.unsplash.com/photo-1599669454699-248893623440?w=600"}
-];
-let cart = JSON.parse(localStorage.getItem("nexora_cart") || "[]");
-let activeCategory = "All";
-let selectedQty = {};
-let supabaseClient = null;
-
-if (window.supabase && SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_")) {
-  supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-  supabaseClient.auth.getSession().then(({data}) => updateAuthUI(data.session));
-  supabaseClient.auth.onAuthStateChange((_event, session) => updateAuthUI(session));
+const SUPABASE_URL="https://iddrcvzvmqyxfhsgxrxr.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_-teR1Bv0ikwRjErHNwigXA_tESzucab";
+// Store owner: replace this placeholder with the store WhatsApp number in international format, digits only.
+const WHATSAPP_NUMBER="REPLACE_WITH_STORE_WHATSAPP_NUMBER";
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+let products=[],cart=JSON.parse(localStorage.getItem("nexora_cart")||"[]"),selectedQty={},categoryFilter="All",currentSession=null;
+const $=id=>document.getElementById(id),money=n=>"$"+Number(n).toFixed(2);
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toast(msg){$("toast").textContent=msg;$("toast").style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$("toast").style.display="none",2400)}
+function updateCartCount(){$("cartCount").textContent=cart.reduce((s,i)=>s+i.qty,0);localStorage.setItem("nexora_cart",JSON.stringify(cart))}
+function updateAccount(session){currentSession=session;$("signedEmail").textContent=session?.user?.email||"";$("accountBtn").textContent=session?"Logout":"Login";$("accountBtn").onclick=session?logout:openAuth}
+async function logout(){await supabaseClient.auth.signOut();cart=[];updateCartCount();openAuth()}
+function openAuth(){$("authOverlay").classList.add("show")}
+function closeOverlay(id){$(id).classList.remove("show")}
+async function oauth(provider){const {error}=await supabaseClient.auth.signInWithOAuth({provider,options:{redirectTo:location.href}});if(error)$("authStatus").textContent=error.message}
+$("loginForm").onsubmit=async e=>{e.preventDefault();$("authStatus").textContent="Signing in...";const {error}=await supabaseClient.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});$("authStatus").textContent=error?error.message:"Signed in successfully."}
+async function signup(){const email=$("email").value.trim(),password=$("password").value;if(!email||password.length<6){$("authStatus").textContent="Enter an email and a password with at least 6 characters.";return}const {error}=await supabaseClient.auth.signUp({email,password});$("authStatus").textContent=error?error.message:"Account created. Check your email if confirmation is enabled in Supabase."}
+async function loadProducts(){const {data,error}=await supabaseClient.from("products").select("id,name,description,price,category,image_url,stock,active").eq("active",true).order("created_at",{ascending:false});if(error){$("productList").textContent="Could not load products. Please try again later.";console.error(error);return}products=data||[];renderProducts()}
+function renderProducts(){const q=$("search").value.toLowerCase();const list=products.filter(p=>(categoryFilter==="All"||p.category===categoryFilter)&&p.name.toLowerCase().includes(q));$("productList").innerHTML=list.map(p=>`<article class="product"><img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy"><div class="pinfo"><small>${esc(p.category||"General")}</small><h3>${esc(p.name)}</h3><div class="price">${money(p.price)}</div>${p.stock>0?`<div class="stock">${p.stock} available</div><div class="qty"><button onclick="changeSelected('${p.id}',-1)">−</button><span id="qty-${p.id}">${Math.min(selectedQty[p.id]||1,p.stock)}</span><button onclick="changeSelected('${p.id}',1)">+</button></div><button class="add" onclick="addToCart('${p.id}')">ADD TO SHOP +</button>`:'<button class="add" disabled>SOLD OUT</button>'}</div></article>`).join("")||'<p class="sub">No products found.</p>'}
+function filterCategory(c){categoryFilter=c;$("search").value="";renderProducts();$("products").scrollIntoView({behavior:"smooth"})}
+function changeSelected(id,d){const p=products.find(x=>x.id===id);selectedQty[id]=Math.max(1,Math.min(p.stock,(selectedQty[id]||1)+d));$("qty-"+id).textContent=selectedQty[id]}
+function addToCart(id){const p=products.find(x=>x.id===id);if(!currentSession){openAuth();toast("Please sign in before adding products");return}let qty=Math.min(selectedQty[id]||1,p.stock),old=cart.find(x=>x.id===id);if(old)old.qty=Math.min(p.stock,old.qty+qty);else cart.push({id,qty});updateCartCount();toast("Added to your shop")}
+function openCart(){if(!currentSession){openAuth();return}renderCart();$("cartOverlay").classList.add("show")}
+function renderCart(){cart=cart.filter(i=>products.some(p=>p.id===i.id));updateCartCount();if(!cart.length){$("cartItems").innerHTML='<div class="empty">Your shopping cart is empty.</div>';$("checkout").style.display="none";return}$("checkout").style.display="block";$("cartItems").innerHTML=cart.map(i=>{const p=products.find(x=>x.id===i.id);return `<div class="cartrow"><img src="${esc(p.image_url)}" alt=""><div><h4>${esc(p.name)}</h4><span class="muted">${money(p.price)} each · ${p.stock} in stock</span><div class="cartqty"><button onclick="changeCart('${p.id}',-1)">−</button><span>${i.qty}</span><button onclick="changeCart('${p.id}',1)">+</button></div><button class="remove" onclick="removeCart('${p.id}')">Remove</button></div><div class="lineprice">${money(p.price*i.qty)}</div></div>`}).join("");$("total").textContent=money(cart.reduce((s,i)=>s+products.find(p=>p.id===i.id).price*i.qty,0))}
+function changeCart(id,d){const i=cart.find(x=>x.id===id),p=products.find(x=>x.id===id);i.qty=Math.max(0,Math.min(p.stock,i.qty+d));if(!i.qty)cart=cart.filter(x=>x.id!==id);updateCartCount();renderCart()}
+function removeCart(id){cart=cart.filter(x=>x.id!==id);updateCartCount();renderCart()}
+async function sendWhatsApp(){if(!cart.length)return;if(WHATSAPP_NUMBER.includes("REPLACE")){toast("Store WhatsApp number has not been set yet.");return}const name=$("buyerName").value.trim(),phone=$("buyerPhone").value.trim(),address=$("buyerAddress").value.trim();if(!name||!phone){toast("Please enter your name and phone number.");return}
+await loadProducts();for(const i of cart){const p=products.find(x=>x.id===i.id);if(!p||i.qty>p.stock){renderCart();toast("Stock changed. Please check your cart.");return}}
+const lines=["*NEXORA - NEW ORDER*","",`Customer: ${name}`,`Phone: ${phone}`,...(address?[`Address: ${address}`]:[]),"","*ORDER DETAILS*"];let total=0;
+cart.forEach(i=>{const p=products.find(x=>x.id===i.id),sum=Number(p.price)*i.qty;total+=sum;lines.push(`${p.name} x ${i.qty} = ${money(sum)}`)});lines.push("",`*TOTAL: ${money(total)}*`);
+window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(lines.join("\n")),"_blank");
 }
-
-function money(value){return "$"+Number(value).toFixed(2)}
-function toast(message){const el=document.getElementById("toast");el.textContent=message;el.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display="none",2400)}
-function saveCart(){localStorage.setItem("nexora_cart",JSON.stringify(cart));updateCartCount()}
-function updateCartCount(){document.getElementById("cartCount").textContent=cart.reduce((sum,item)=>sum+item.qty,0)}
-function renderProducts(){
-  const query=document.getElementById("search").value.toLowerCase();
-  const filtered=products.filter(p=>(activeCategory==="All"||p.category===activeCategory)&&p.name.toLowerCase().includes(query));
-  document.getElementById("productList").innerHTML=filtered.map(p=>`
-    <article class="product">
-      <img src="${p.image}" alt="${p.name}" loading="lazy">
-      <div class="product-info"><small>${p.category}</small><h3>${p.name}</h3><div class="price">${money(p.price)}</div>
-        <div class="quantity"><button aria-label="Decrease quantity" onclick="changeSelectedQty(${p.id},-1)">−</button><span id="qty-${p.id}">${selectedQty[p.id]||1}</span><button aria-label="Increase quantity" onclick="changeSelectedQty(${p.id},1)">+</button></div>
-        <button class="add-btn" onclick="addToCart(${p.id})">ADD TO SHOP +</button>
-      </div>
-    </article>`).join("")||"<p>No products found.</p>";
-}
-function changeSelectedQty(id,delta){selectedQty[id]=Math.max(1,(selectedQty[id]||1)+delta);document.getElementById("qty-"+id).textContent=selectedQty[id]}
-function filterProducts(category){activeCategory=category;document.getElementById("search").value="";renderProducts();document.getElementById("products").scrollIntoView({behavior:"smooth"})}
-function addToCart(id){
-  const product=products.find(p=>p.id===id);const qty=selectedQty[id]||1;const found=cart.find(item=>item.id===id);
-  if(found)found.qty+=qty;else cart.push({id,qty});
-  saveCart();toast(product.name+" added to your shop");
-}
-function openCart(){renderCart();document.getElementById("cartOverlay").classList.add("open")}
-function closeModal(id){document.getElementById(id).classList.remove("open")}
-function overlayClose(event,id){if(event.target.id===id)closeModal(id)}
-function renderCart(){
-  const holder=document.getElementById("cartItems");const checkout=document.getElementById("cartCheckout");
-  if(!cart.length){holder.innerHTML='<div class="empty">Your shop is empty.<br><br>Go back and add some products.</div>';checkout.style.display="none";return}
-  checkout.style.display="block";
-  holder.innerHTML=cart.map(item=>{
-    const p=products.find(x=>x.id===item.id);if(!p)return "";
-    return `<div class="cart-row"><img src="${p.image}" alt="${p.name}"><div><h4>${p.name}</h4><div class="muted">${money(p.price)} each</div><div class="qty-control"><button onclick="changeCartQty(${p.id},-1)">−</button><span>${item.qty}</span><button onclick="changeCartQty(${p.id},1)">+</button></div><button class="remove" onclick="removeFromCart(${p.id})">Remove</button></div><div class="row-price">${money(p.price*item.qty)}</div></div>`
-  }).join("");
-  document.getElementById("cartTotal").textContent=money(cart.reduce((sum,item)=>{const p=products.find(x=>x.id===item.id);return sum+(p?p.price*item.qty:0)},0));
-}
-function changeCartQty(id,delta){const item=cart.find(x=>x.id===id);if(!item)return;item.qty+=delta;if(item.qty<=0)cart=cart.filter(x=>x.id!==id);saveCart();renderCart()}
-function removeFromCart(id){cart=cart.filter(x=>x.id!==id);saveCart();renderCart()}
-function checkoutWhatsApp(){
-  if(!cart.length)return;
-  const name=document.getElementById("customerName").value.trim();
-  const phone=document.getElementById("customerPhone").value.trim();
-  const address=document.getElementById("customerAddress").value.trim();
-  if(!name||!phone){toast("Please enter your name and phone number");return}
-  let total=0;
-  let message="*NEXORA - NEW ORDER*%0A%0A";
-  message+="*Customer:* "+encodeURIComponent(name)+"%0A";
-  message+="*Phone:* "+encodeURIComponent(phone)+"%0A";
-  if(address)message+="*Address:* "+encodeURIComponent(address)+"%0A";
-  message+="%0A*ORDER DETAILS*%0A";
-  cart.forEach(item=>{const p=products.find(x=>x.id===item.id);if(!p)return;const line=p.price*item.qty;total+=line;message+="%0A• "+encodeURIComponent(p.name)+" x "+item.qty+" = "+encodeURIComponent(money(line))});
-  message+="%0A%0A*TOTAL: "+encodeURIComponent(money(total))+"*";
-  const url="https://wa.me/"+WHATSAPP_NUMBER+"?text="+message;
-  window.open(url,"_blank");
-}
-function openAuth(){document.getElementById("authOverlay").classList.add("open")}
-function authConfigured(){return !!supabaseClient}
-function needAuthSetup(){document.getElementById("authMessage").textContent="Login is not connected yet. Add your Supabase Project URL and anon public key in the STORE SETTINGS section of this file, then enable Google/Facebook providers in Supabase.";return false}
-async function oauthLogin(provider){
-  if(!authConfigured())return needAuthSetup();
-  const {error}=await supabaseClient.auth.signInWithOAuth({provider,options:{redirectTo:window.location.href}});
-  if(error)document.getElementById("authMessage").textContent=error.message;
-}
-async function emailLogin(event){
-  event.preventDefault();if(!authConfigured())return needAuthSetup();
-  const email=document.getElementById("authEmail").value.trim(),password=document.getElementById("authPassword").value;
-  const {error}=await supabaseClient.auth.signInWithPassword({email,password});
-  document.getElementById("authMessage").textContent=error?error.message:"Login successful.";
-}
-async function emailSignup(){
-  if(!authConfigured())return needAuthSetup();
-  const email=document.getElementById("authEmail").value.trim(),password=document.getElementById("authPassword").value;
-  if(!email||password.length<6){document.getElementById("authMessage").textContent="Enter a valid email and a password with at least 6 characters.";return}
-  const {error}=await supabaseClient.auth.signUp({email,password});
-  document.getElementById("authMessage").textContent=error?error.message:"Account created. Check your email if confirmation is enabled in Supabase.";
-}
-function updateAuthUI(session){
-  const label=document.getElementById("userLabel"),button=document.getElementById("accountButton");
-  if(session&&session.user){label.textContent=session.user.email||"Signed in";button.textContent="Logout";button.onclick=logout}
-  else{label.textContent="";button.textContent="Login";button.onclick=openAuth}
-}
-async function logout(){if(supabaseClient)await supabaseClient.auth.signOut();updateAuthUI(null);toast("Logged out")}
-renderProducts();updateCartCount();
-</script>
-</body>
-</html>
+supabaseClient.auth.getSession().then(({data})=>{updateAccount(data.session);if(!data.session)openAuth()});
+supabaseClient.auth.onAuthStateChange((_event,session)=>{updateAccount(session);if(session){closeOverlay("authOverlay");loadProducts()}else{openAuth()}});
+updateCartCount();loadProducts();
+</script></body></html>
