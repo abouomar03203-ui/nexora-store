@@ -1,0 +1,480 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0b0b">
+<title>NEXORA | Your World. One Shop.</title>
+
+<style>
+:root {
+  --black: #0b0b0b;
+  --gold: #d4af37;
+  --cream: #f5f3ed;
+  --gray: #999;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--black);
+  color: var(--cream);
+  font-family: Arial, sans-serif;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+header {
+  height: 85px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #242424;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #0b0b0b;
+}
+
+.logo {
+  color: var(--gold);
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 4px;
+}
+
+nav {
+  display: flex;
+  gap: 30px;
+  color: #ccc;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+.cart {
+  border: 1px solid var(--gold);
+  padding: 11px 17px;
+  border-radius: 4px;
+  color: var(--gold);
+  cursor: pointer;
+}
+
+.hero {
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  padding: 70px 9%;
+  background:
+    radial-gradient(ellipse at 80% 50%, #59471d55, transparent 48%),
+    linear-gradient(120deg, #0b0b0b, #17140c);
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.tag {
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: 12px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(48px, 7vw, 82px);
+  line-height: 1.08;
+  margin-bottom: 25px;
+}
+
+.hero h1 span {
+  color: var(--gold);
+}
+
+.hero p {
+  color: #aaa;
+  line-height: 1.8;
+  max-width: 450px;
+  margin-bottom: 35px;
+}
+
+.gold-btn {
+  display: inline-block;
+  background: var(--gold);
+  color: #111;
+  padding: 16px 28px;
+  font-weight: bold;
+  border-radius: 3px;
+  border: none;
+  cursor: pointer;
+}
+
+.gold-btn:hover {
+  background: #f0d36d;
+}
+
+.section {
+  padding: 75px 7%;
+}
+
+.section-title {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.section-sub {
+  color: var(--gray);
+  margin-bottom: 35px;
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.category {
+  padding: 27px 15px;
+  background: #151515;
+  border: 1px solid #292929;
+  text-align: center;
+  cursor: pointer;
+  transition: .3s;
+  border-radius: 5px;
+}
+
+.category:hover {
+  border-color: var(--gold);
+  transform: translateY(-5px);
+}
+
+.category .emoji {
+  font-size: 30px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.category h3 {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.product {
+  background: #151515;
+  border: 1px solid #292929;
+  border-radius: 5px;
+  overflow: hidden;
+  transition: .3s;
+}
+
+.product:hover {
+  border-color: var(--gold);
+  transform: translateY(-5px);
+}
+
+.product img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  background: #222;
+}
+
+.product-info {
+  padding: 18px;
+}
+
+.product-info small {
+  color: var(--gold);
+}
+
+.product-info h3 {
+  margin: 12px 0;
+  font-size: 16px;
+}
+
+.price {
+  color: var(--gold);
+  font-size: 19px;
+  font-weight: bold;
+  margin-bottom: 16px;
+}
+
+.add-btn {
+  width: 100%;
+  padding: 12px;
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  cursor: pointer;
+}
+
+.add-btn:hover {
+  background: var(--gold);
+  color: #111;
+}
+
+.search {
+  width: 100%;
+  max-width: 400px;
+  padding: 14px;
+  background: #171717;
+  border: 1px solid #444;
+  color: white;
+  margin: 20px 0 30px;
+  border-radius: 3px;
+}
+
+footer {
+  border-top: 1px solid #292929;
+  padding: 45px 7%;
+  text-align: center;
+  color: #888;
+}
+
+footer strong {
+  color: var(--gold);
+  letter-spacing: 3px;
+  font-size: 22px;
+  display: block;
+  margin-bottom: 15px;
+}
+
+@media(max-width: 850px) {
+  .products {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .categories {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  nav {
+    display: none;
+  }
+}
+
+@media(max-width: 480px) {
+  header {
+    padding: 0 5%;
+    height: 70px;
+  }
+  .logo {
+    font-size: 21px;
+  }
+  .hero {
+    min-height: 440px;
+    padding: 55px 7%;
+  }
+  .products {
+    gap: 10px;
+  }
+  .product img {
+    height: 145px;
+  }
+  .product-info {
+    padding: 12px;
+  }
+  .section {
+    padding: 55px 5%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="#" class="logo">NEXORA</a>
+
+  <nav>
+    <a href="#">Home</a>
+    <a href="#categories">Categories</a>
+    <a href="#products">Products</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="cart" onclick="showCart()">
+    🛒 Cart (<span id="cartCount">0</span>)
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="tag">WELCOME TO NEXORA</div>
+    <h1>Your World.<br><span>One Shop.</span></h1>
+    <p>
+      Discover everything you love in one place.
+      Explore premium products, great choices
+      and a shopping experience made for you.
+    </p>
+    <a href="#products" class="gold-btn">EXPLORE COLLECTION</a>
+  </div>
+</section>
+
+<section class="section" id="categories">
+  <h2 class="section-title">Explore Categories</h2>
+  <p class="section-sub">Everything you need, all in one destination.</p>
+
+  <div class="categories">
+    <div class="category" onclick="filterProducts('Electronics')">
+      <span class="emoji">📱</span>
+      <h3>Electronics</h3>
+    </div>
+    <div class="category" onclick="filterProducts('Fashion')">
+      <span class="emoji">👕</span>
+      <h3>Fashion</h3>
+    </div>
+    <div class="category" onclick="filterProducts('Home')">
+      <span class="emoji">🏠</span>
+      <h3>Home & Living</h3>
+    </div>
+    <div class="category" onclick="filterProducts('Gaming')">
+      <span class="emoji">🎮</span>
+      <h3>Gaming</h3>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="products">
+  <h2 class="section-title">Featured Products</h2>
+  <p class="section-sub">Discover our selected products.</p>
+
+  <input
+    class="search"
+    type="search"
+    id="search"
+    placeholder="Search products..."
+    oninput="renderProducts()"
+  >
+
+  <div class="products" id="productList"></div>
+</section>
+
+<footer id="contact">
+  <strong>NEXORA</strong>
+  <p>Your World. One Shop.</p>
+  <p style="margin-top:15px">© 2026 NEXORA. All rights reserved.</p>
+</footer>
+
+<script>
+const products = [
+  {
+    name: "Wireless Headphones",
+    category: "Electronics",
+    price: 35,
+    image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600"
+  },
+  {
+    name: "Smart Watch",
+    category: "Electronics",
+    price: 55,
+    image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600"
+  },
+  {
+    name: "Modern Sneakers",
+    category: "Fashion",
+    price: 45,
+    image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"
+  },
+  {
+    name: "Gaming Controller",
+    category: "Gaming",
+    price: 40,
+    image: "https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=600"
+  },
+  {
+    name: "Desk Lamp",
+    category: "Home",
+    price: 25,
+    image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600"
+  },
+  {
+    name: "Camera",
+    category: "Electronics",
+    price: 120,
+    image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600"
+  },
+  {
+    name: "Classic Sunglasses",
+    category: "Fashion",
+    price: 20,
+    image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600"
+  },
+  {
+    name: "Gaming Headset",
+    category: "Gaming",
+    price: 50,
+    image: "https://images.unsplash.com/photo-1599669454699-248893623440?w=600"
+  }
+];
+
+let cart = [];
+let activeCategory = "All";
+
+function renderProducts() {
+  const query = document.getElementById("search").value.toLowerCase();
+
+  const filtered = products.filter(p =>
+    (activeCategory === "All" || p.category === activeCategory) &&
+    p.name.toLowerCase().includes(query)
+  );
+
+  document.getElementById("productList").innerHTML =
+    filtered.map((p, i) => `
+      <div class="product">
+        <img src="${p.image}" alt="${p.name}">
+        <div class="product-info">
+          <small>${p.category}</small>
+          <h3>${p.name}</h3>
+          <div class="price">$${p.price}</div>
+          <button class="add-btn" onclick="addToCart('${p.name}')">
+            ADD TO CART +
+          </button>
+        </div>
+      </div>
+    `).join("") || "<p>No products found.</p>";
+}
+
+function filterProducts(category) {
+  activeCategory = category;
+  document.getElementById("search").value = "";
+  renderProducts();
+  document.getElementById("products").scrollIntoView({behavior:"smooth"});
+}
+
+function addToCart(name) {
+  cart.push(name);
+  document.getElementById("cartCount").textContent = cart.length;
+  alert(name + " added to cart!");
+}
+
+function showCart() {
+  if (cart.length === 0) {
+    alert("Your cart is empty.");
+    return;
+  }
+
+  alert("Your cart:\n\n" + cart.join("\n") +
+        "\n\nTotal items: " + cart.length);
+}
+
+renderProducts();
+</script>
+
+</body>
+</html>
