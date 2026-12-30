@@ -1,599 +1,260 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b0b0b">
-<meta name="description" content="NEXORA - Your World. One Shop. Discover electronics, fashion, home products and more.">
 <title>NEXORA | Your World. One Shop.</title>
-
 <style>
-:root {
-  --black: #0b0b0b;
-  --gold: #d4af37;
-  --cream: #f5f3ed;
-  --gray: #999;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background: var(--black);
-  color: var(--cream);
-  font-family: Arial, sans-serif;
-}
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-header {
-  min-height: 85px;
-  padding: 15px 7%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid #242424;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: #0b0b0b;
-}
-
-.logo {
-  color: var(--gold);
-  font-size: 27px;
-  font-weight: 900;
-  letter-spacing: 4px;
-}
-
-nav {
-  display: flex;
-  gap: 30px;
-  color: #ccc;
-  font-size: 14px;
-}
-
-nav a:hover {
-  color: var(--gold);
-}
-
-.cart {
-  border: 1px solid var(--gold);
-  padding: 11px 17px;
-  border-radius: 4px;
-  color: var(--gold);
-  cursor: pointer;
-}
-
-.hero {
-  min-height: 520px;
-  display: flex;
-  align-items: center;
-  padding: 70px 9%;
-  background:
-    radial-gradient(ellipse at 80% 50%, #59471d55, transparent 48%),
-    linear-gradient(120deg, #0b0b0b, #17140c);
-}
-
-.hero-content {
-  max-width: 650px;
-}
-
-.tag {
-  color: var(--gold);
-  letter-spacing: 4px;
-  font-size: 12px;
-  margin-bottom: 25px;
-}
-
-.hero h1 {
-  font-size: clamp(48px, 7vw, 82px);
-  line-height: 1.08;
-  margin-bottom: 25px;
-}
-
-.hero h1 span {
-  color: var(--gold);
-}
-
-.hero p {
-  color: #aaa;
-  line-height: 1.8;
-  max-width: 450px;
-  margin-bottom: 35px;
-}
-
-.gold-btn {
-  display: inline-block;
-  background: var(--gold);
-  color: #111;
-  padding: 16px 28px;
-  font-weight: bold;
-  border-radius: 3px;
-  border: none;
-  cursor: pointer;
-}
-
-.gold-btn:hover {
-  background: #f0d36d;
-}
-
-.section {
-  padding: 75px 7%;
-}
-
-.section-title {
-  font-size: 30px;
-  margin-bottom: 12px;
-}
-
-.section-sub {
-  color: var(--gray);
-  margin-bottom: 35px;
-}
-
-.categories {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
-}
-
-.category {
-  padding: 27px 15px;
-  background: #151515;
-  border: 1px solid #292929;
-  text-align: center;
-  cursor: pointer;
-  transition: .3s;
-  border-radius: 5px;
-}
-
-.category:hover {
-  border-color: var(--gold);
-  transform: translateY(-5px);
-}
-
-.category .emoji {
-  font-size: 30px;
-  display: block;
-  margin-bottom: 12px;
-}
-
-.category h3 {
-  font-size: 14px;
-  font-weight: 500;
-}
-
-.products {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-}
-
-.product {
-  background: #151515;
-  border: 1px solid #292929;
-  border-radius: 5px;
-  overflow: hidden;
-  transition: .3s;
-}
-
-.product:hover {
-  border-color: var(--gold);
-  transform: translateY(-5px);
-}
-
-.product img {
-  width: 100%;
-  height: 210px;
-  object-fit: cover;
-  background: #222;
-}
-
-.product-info {
-  padding: 18px;
-}
-
-.product-info small {
-  color: var(--gold);
-}
-
-.product-info h3 {
-  margin: 12px 0;
-  font-size: 16px;
-}
-
-.price {
-  color: var(--gold);
-  font-size: 19px;
-  font-weight: bold;
-  margin-bottom: 16px;
-}
-
-.add-btn {
-  width: 100%;
-  padding: 12px;
-  background: transparent;
-  border: 1px solid var(--gold);
-  color: var(--gold);
-  cursor: pointer;
-}
-
-.add-btn:hover {
-  background: var(--gold);
-  color: #111;
-}
-
-.search {
-  width: 100%;
-  max-width: 400px;
-  padding: 14px;
-  background: #171717;
-  border: 1px solid #444;
-  color: white;
-  margin: 20px 0 30px;
-  border-radius: 3px;
-}
-
-footer {
-  border-top: 1px solid #292929;
-  padding: 50px 7%;
-  text-align: center;
-  color: #aaa;
-  line-height: 1.8;
-}
-
-footer strong {
-  color: var(--gold);
-  letter-spacing: 3px;
-  font-size: 25px;
-  display: block;
-  margin-bottom: 10px;
-}
-
-footer a {
-  color: var(--cream);
-  transition: .2s;
-}
-
-footer a:hover {
-  color: var(--gold);
-}
-
-.contact-label {
-  color: var(--gold);
-  font-size: 12px;
-  letter-spacing: 2px;
-  margin-top: 22px;
-}
-
-.whatsapp-btn {
-  display: inline-block;
-  margin-top: 22px;
-  padding: 12px 22px;
-  background: var(--gold);
-  color: #111;
-  border-radius: 4px;
-  font-weight: bold;
-}
-
-.whatsapp-btn:hover {
-  background: #f0d36d;
-}
-
-.copyright {
-  margin-top: 35px;
-  font-size: 12px;
-  color: #777;
-}
-
-@media(max-width: 850px) {
-  .products {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .categories {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  nav {
-    display: none;
-  }
-}
-
-@media(max-width: 480px) {
-  header {
-    padding: 0 5%;
-    min-height: 70px;
-  }
-
-  .logo {
-    font-size: 21px;
-  }
-
-  .cart {
-    padding: 9px 12px;
-    font-size: 13px;
-  }
-
-  .hero {
-    min-height: 440px;
-    padding: 55px 7%;
-  }
-
-  .products {
-    gap: 10px;
-  }
-
-  .product img {
-    height: 145px;
-  }
-
-  .product-info {
-    padding: 12px;
-  }
-
-  .section {
-    padding: 55px 5%;
-  }
-}
+:root{--black:#0b0b0b;--gold:#d4af37;--cream:#f5f3ed;--gray:#999;--panel:#151515;--line:#292929}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--cream);font-family:Arial,sans-serif}
+a{text-decoration:none;color:inherit}button,input{font:inherit}
+header{height:78px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #242424;position:sticky;top:0;z-index:20;background:#0b0b0bf2;backdrop-filter:blur(12px)}
+.logo{color:var(--gold);font-size:26px;font-weight:900;letter-spacing:4px}
+nav{display:flex;gap:26px;color:#ccc;font-size:14px}nav a:hover{color:var(--gold)}
+.header-actions{display:flex;align-items:center;gap:10px}
+.header-btn{border:1px solid var(--gold);background:transparent;color:var(--gold);padding:10px 14px;border-radius:4px;cursor:pointer}
+.header-btn:hover{background:var(--gold);color:#111}
+.cart-badge{display:inline-grid;place-items:center;background:var(--gold);color:#111;border-radius:50%;min-width:20px;height:20px;font-size:12px;font-weight:bold;margin-left:5px;padding:0 5px}
+.hero{min-height:490px;display:flex;align-items:center;padding:70px 9%;background:radial-gradient(ellipse at 80% 50%,#59471d55,transparent 48%),linear-gradient(120deg,#0b0b0b,#17140c)}
+.hero-content{max-width:650px}.tag{color:var(--gold);letter-spacing:4px;font-size:12px;margin-bottom:25px}
+.hero h1{font-size:clamp(46px,7vw,80px);line-height:1.08;margin-bottom:22px}.hero h1 span{color:var(--gold)}
+.hero p{color:#aaa;line-height:1.8;max-width:450px;margin-bottom:30px}
+.gold-btn{display:inline-block;background:var(--gold);color:#111;padding:14px 25px;font-weight:bold;border:0;border-radius:3px;cursor:pointer}
+.gold-btn:hover{background:#f0d36d}
+.section{padding:65px 7%}.section-title{font-size:29px;margin-bottom:10px}.section-sub{color:var(--gray);margin-bottom:28px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.category{padding:25px 15px;background:var(--panel);border:1px solid var(--line);text-align:center;cursor:pointer;transition:.25s;border-radius:5px}
+.category:hover{border-color:var(--gold);transform:translateY(-4px)}.category .emoji{font-size:29px;display:block;margin-bottom:10px}.category h3{font-size:14px;font-weight:500}
+.search{width:100%;max-width:400px;padding:13px;background:#171717;border:1px solid #444;color:white;margin:4px 0 28px;border-radius:3px;outline:none}
+.search:focus,input:focus{border-color:var(--gold)}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.product{background:var(--panel);border:1px solid var(--line);border-radius:5px;overflow:hidden;transition:.25s}
+.product:hover{border-color:var(--gold);transform:translateY(-4px)}
+.product img{width:100%;height:205px;object-fit:cover;background:#222}
+.product-info{padding:16px}.product-info small{color:var(--gold)}.product-info h3{margin:10px 0;font-size:16px;min-height:36px}
+.price{color:var(--gold);font-size:19px;font-weight:bold;margin-bottom:14px}
+.quantity{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.quantity button,.qty-control button{width:34px;height:32px;background:#242424;color:var(--gold);border:1px solid #49412b;cursor:pointer;border-radius:3px;font-size:18px}
+.quantity span{min-width:22px;text-align:center}
+.add-btn{width:100%;padding:12px;background:transparent;border:1px solid var(--gold);color:var(--gold);cursor:pointer}
+.add-btn:hover{background:var(--gold);color:#111}
+footer{border-top:1px solid var(--line);padding:40px 7%;text-align:center;color:#888}
+footer strong{color:var(--gold);letter-spacing:3px;font-size:22px;display:block;margin-bottom:12px}
+.overlay{position:fixed;inset:0;background:#000b;z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
+.overlay.open{display:flex}
+.modal{background:#121212;border:1px solid #51431b;width:min(620px,100%);max-height:90vh;overflow:auto;padding:24px;border-radius:8px;box-shadow:0 20px 70px #000}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.modal-head h2{color:var(--gold);font-size:23px}
+.close{background:transparent;border:0;color:#aaa;font-size:27px;cursor:pointer}
+.cart-row{display:grid;grid-template-columns:65px 1fr auto;gap:12px;align-items:center;border-bottom:1px solid #292929;padding:13px 0}
+.cart-row img{width:65px;height:60px;object-fit:cover;border-radius:4px}
+.cart-row h4{font-size:14px;margin-bottom:6px}.muted{color:#999;font-size:12px}
+.qty-control{display:flex;align-items:center;gap:8px;margin-top:7px}.qty-control button{width:27px;height:26px;font-size:15px}
+.remove{border:0;background:transparent;color:#d77;cursor:pointer;font-size:12px;margin-top:5px}
+.row-price{color:var(--gold);font-weight:bold;white-space:nowrap}
+.cart-total{display:flex;justify-content:space-between;margin:20px 0;font-size:20px}.cart-total strong{color:var(--gold)}
+.checkout-fields{display:grid;gap:10px;margin:16px 0}
+.checkout-fields input,.auth-form input{width:100%;padding:12px;background:#090909;border:1px solid #444;color:white;border-radius:4px}
+.full{width:100%;text-align:center}.empty{text-align:center;color:#aaa;padding:30px 0}
+.auth-actions{display:grid;gap:10px}.auth-btn{width:100%;padding:13px;border:1px solid #555;background:#1b1b1b;color:#fff;cursor:pointer;border-radius:4px}
+.auth-btn.google{border-color:#777}.auth-btn.facebook{background:#173b70;border-color:#173b70}
+.auth-form{display:grid;gap:10px;margin-top:18px}.auth-note{font-size:12px;color:#999;line-height:1.6;margin-top:15px}
+.user-label{color:var(--gold);font-size:12px;max-width:125px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--gold);color:#111;padding:12px 18px;border-radius:4px;z-index:100;font-weight:bold;display:none;max-width:90%;text-align:center}
+@media(max-width:900px){.products{grid-template-columns:repeat(3,1fr)}nav{gap:14px}}
+@media(max-width:650px){header{padding:0 4%;height:70px}.logo{font-size:20px;letter-spacing:2px}nav{display:none}.header-actions{gap:6px}.header-btn{padding:9px 10px;font-size:12px}.hero{min-height:420px;padding:55px 7%}.products{grid-template-columns:repeat(2,1fr);gap:10px}.product img{height:145px}.product-info{padding:11px}.product-info h3{font-size:14px}.section{padding:48px 5%}.categories{gap:9px}.category{padding:19px 8px}.cart-row{grid-template-columns:52px 1fr auto;gap:8px}.cart-row img{width:52px;height:52px}}
+@media(max-width:380px){.products{grid-template-columns:1fr}.product img{height:190px}}
 </style>
 </head>
-
 <body>
-
 <header>
   <a href="#" class="logo">NEXORA</a>
-
-  <nav>
-    <a href="#">Home</a>
-    <a href="#categories">Categories</a>
-    <a href="#products">Products</a>
-    <a href="#contact">Contact</a>
-  </nav>
-
-  <div class="cart" onclick="showCart()">
-    🛒 Cart (<span id="cartCount">0</span>)
+  <nav><a href="#">Home</a><a href="#categories">Categories</a><a href="#products">Products</a><a href="#contact">Contact</a></nav>
+  <div class="header-actions">
+    <span class="user-label" id="userLabel"></span>
+    <button class="header-btn" id="accountButton" onclick="openAuth()">Login</button>
+    <button class="header-btn" onclick="openCart()">🛒 Shop <span class="cart-badge" id="cartCount">0</span></button>
   </div>
 </header>
 
-<section class="hero">
-  <div class="hero-content">
-    <div class="tag">WELCOME TO NEXORA</div>
-
-    <h1>
-      Your World.<br>
-      <span>One Shop.</span>
-    </h1>
-
-    <p>
-      Discover everything you love in one place.
-      Explore premium products, great choices
-      and a shopping experience made for you.
-    </p>
-
-    <a href="#products" class="gold-btn">
-      EXPLORE COLLECTION
-    </a>
-  </div>
-</section>
+<section class="hero"><div class="hero-content">
+  <div class="tag">WELCOME TO NEXORA</div>
+  <h1>Your World.<br><span>One Shop.</span></h1>
+  <p>Discover everything you love in one place. Explore premium products, great choices and a shopping experience made for you.</p>
+  <a href="#products" class="gold-btn">EXPLORE COLLECTION</a>
+</div></section>
 
 <section class="section" id="categories">
-  <h2 class="section-title">Explore Categories</h2>
-  <p class="section-sub">
-    Everything you need, all in one destination.
-  </p>
-
+  <h2 class="section-title">Explore Categories</h2><p class="section-sub">Everything you need, all in one destination.</p>
   <div class="categories">
-
-    <div class="category" onclick="filterProducts('Electronics')">
-      <span class="emoji">📱</span>
-      <h3>Electronics</h3>
-    </div>
-
-    <div class="category" onclick="filterProducts('Fashion')">
-      <span class="emoji">👕</span>
-      <h3>Fashion</h3>
-    </div>
-
-    <div class="category" onclick="filterProducts('Home')">
-      <span class="emoji">🏠</span>
-      <h3>Home & Living</h3>
-    </div>
-
-    <div class="category" onclick="filterProducts('Gaming')">
-      <span class="emoji">🎮</span>
-      <h3>Gaming</h3>
-    </div>
-
+    <div class="category" onclick="filterProducts('Electronics')"><span class="emoji">📱</span><h3>Electronics</h3></div>
+    <div class="category" onclick="filterProducts('Fashion')"><span class="emoji">👕</span><h3>Fashion</h3></div>
+    <div class="category" onclick="filterProducts('Home')"><span class="emoji">🏠</span><h3>Home & Living</h3></div>
+    <div class="category" onclick="filterProducts('Gaming')"><span class="emoji">🎮</span><h3>Gaming</h3></div>
   </div>
 </section>
 
 <section class="section" id="products">
-  <h2 class="section-title">Featured Products</h2>
-
-  <p class="section-sub">
-    Discover our selected products.
-  </p>
-
-  <input
-    class="search"
-    type="search"
-    id="search"
-    placeholder="Search products..."
-    oninput="renderProducts()"
-  >
-
+  <h2 class="section-title">Featured Products</h2><p class="section-sub">Choose your products and add them to your shop.</p>
+  <input class="search" type="search" id="search" placeholder="Search products..." oninput="renderProducts()">
   <div class="products" id="productList"></div>
 </section>
 
-<footer id="contact">
+<footer id="contact"><strong>NEXORA</strong><p>Your World. One Shop.</p><p style="margin-top:12px">© 2026 NEXORA. All rights reserved.</p></footer>
 
-  <strong>NEXORA</strong>
-
-  <p>Your World. One Shop.</p>
-
-  <div class="contact-label">STORE PHONE</div>
-  <p>
-    <a href="tel:+96176378755">
-      +961 76 378 755
-    </a>
-  </p>
-
-  <div class="contact-label">COMPANY PHONE</div>
-  <p>
-    <a href="tel:+96170664946">
-      +961 70 664 946
-    </a>
-  </p>
-
-  <a
-    class="whatsapp-btn"
-    href="https://wa.me/96176378755"
-    target="_blank"
-    rel="noopener"
-  >
-    CONTACT US ON WHATSAPP
-  </a>
-
-  <div class="copyright">
-    © 2026 NEXORA. All rights reserved.
-  </div>
-
-</footer>
-
-<script>
-const products = [
-  {
-    name: "Wireless Headphones",
-    category: "Electronics",
-    price: 35,
-    image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600"
-  },
-  {
-    name: "Smart Watch",
-    category: "Electronics",
-    price: 55,
-    image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600"
-  },
-  {
-    name: "Modern Sneakers",
-    category: "Fashion",
-    price: 45,
-    image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"
-  },
-  {
-    name: "Gaming Controller",
-    category: "Gaming",
-    price: 40,
-    image: "https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=600"
-  },
-  {
-    name: "Desk Lamp",
-    category: "Home",
-    price: 25,
-    image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600"
-  },
-  {
-    name: "Camera",
-    category: "Electronics",
-    price: 120,
-    image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600"
-  },
-  {
-    name: "Classic Sunglasses",
-    category: "Fashion",
-    price: 20,
-    image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600"
-  },
-  {
-    name: "Gaming Headset",
-    category: "Gaming",
-    price: 50,
-    image: "https://images.unsplash.com/photo-1599669454699-248893623440?w=600"
-  }
-];
-
-let cart = [];
-let activeCategory = "All";
-
-function renderProducts() {
-  const searchInput = document.getElementById("search");
-  const query = searchInput.value.toLowerCase();
-
-  const filtered = products.filter(p =>
-    (activeCategory === "All" || p.category === activeCategory) &&
-    p.name.toLowerCase().includes(query)
-  );
-
-  document.getElementById("productList").innerHTML =
-    filtered.map(p => `
-      <div class="product">
-        <img src="${p.image}" alt="${p.name}" loading="lazy">
-
-        <div class="product-info">
-          <small>${p.category}</small>
-          <h3>${p.name}</h3>
-
-          <div class="price">$${p.price}</div>
-
-          <button
-            class="add-btn"
-            onclick="addToCart('${p.name}')"
-          >
-            ADD TO CART +
-          </button>
-        </div>
+<div class="overlay" id="cartOverlay" onclick="overlayClose(event,'cartOverlay')">
+  <div class="modal">
+    <div class="modal-head"><h2>Your Shopping Cart</h2><button class="close" onclick="closeModal('cartOverlay')">&times;</button></div>
+    <div id="cartItems"></div>
+    <div id="cartCheckout" style="display:none">
+      <div class="cart-total"><span>Total</span><strong id="cartTotal">$0.00</strong></div>
+      <div class="checkout-fields">
+        <input id="customerName" placeholder="Your name" autocomplete="name">
+        <input id="customerPhone" placeholder="Phone number" type="tel" autocomplete="tel">
+        <input id="customerAddress" placeholder="Delivery address (optional)" autocomplete="street-address">
       </div>
-    `).join("") || "<p>No products found.</p>";
+      <button class="gold-btn full" onclick="checkoutWhatsApp()">ORDER ALL VIA WHATSAPP</button>
+      <p class="auth-note">Your order will open in WhatsApp as a ready message. Press Send in WhatsApp to submit it.</p>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="authOverlay" onclick="overlayClose(event,'authOverlay')">
+  <div class="modal">
+    <div class="modal-head"><h2 id="authTitle">Welcome to NEXORA</h2><button class="close" onclick="closeModal('authOverlay')">&times;</button></div>
+    <div id="authContent">
+      <div class="auth-actions">
+        <button class="auth-btn google" onclick="oauthLogin('google')">Continue with Google</button>
+        <button class="auth-btn facebook" onclick="oauthLogin('facebook')">Continue with Facebook</button>
+      </div>
+      <form class="auth-form" onsubmit="emailLogin(event)">
+        <input id="authEmail" type="email" placeholder="Email address" required autocomplete="email">
+        <input id="authPassword" type="password" placeholder="Password (minimum 6 characters)" required minlength="6" autocomplete="current-password">
+        <button class="gold-btn full" type="submit">LOGIN WITH EMAIL</button>
+        <button class="auth-btn" type="button" onclick="emailSignup()">CREATE ACCOUNT</button>
+      </form>
+      <p class="auth-note" id="authMessage">Sign-in providers require your own Supabase project settings. See the setup note below this file before enabling customer login.</p>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<!-- Supabase client library. Authentication is activated after adding your project's public URL and anon key below. -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// STORE SETTINGS
+const WHATSAPP_NUMBER = "96176378755"; // NEXORA order number in international format, without +
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_PUBLIC_KEY";
+
+// Replace these sample products with your real products when ready.
+const products = [
+  {id:1,name:"Wireless Headphones",category:"Electronics",price:35,image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600"},
+  {id:2,name:"Smart Watch",category:"Electronics",price:55,image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600"},
+  {id:3,name:"Modern Sneakers",category:"Fashion",price:45,image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"},
+  {id:4,name:"Gaming Controller",category:"Gaming",price:40,image:"https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=600"},
+  {id:5,name:"Desk Lamp",category:"Home",price:25,image:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600"},
+  {id:6,name:"Camera",category:"Electronics",price:120,image:"https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600"},
+  {id:7,name:"Classic Sunglasses",category:"Fashion",price:20,image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600"},
+  {id:8,name:"Gaming Headset",category:"Gaming",price:50,image:"https://images.unsplash.com/photo-1599669454699-248893623440?w=600"}
+];
+let cart = JSON.parse(localStorage.getItem("nexora_cart") || "[]");
+let activeCategory = "All";
+let selectedQty = {};
+let supabaseClient = null;
+
+if (window.supabase && SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_")) {
+  supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  supabaseClient.auth.getSession().then(({data}) => updateAuthUI(data.session));
+  supabaseClient.auth.onAuthStateChange((_event, session) => updateAuthUI(session));
 }
 
-function filterProducts(category) {
-  activeCategory = category;
-
-  document.getElementById("search").value = "";
-
-  renderProducts();
-
-  document.getElementById("products").scrollIntoView({
-    behavior: "smooth"
-  });
+function money(value){return "$"+Number(value).toFixed(2)}
+function toast(message){const el=document.getElementById("toast");el.textContent=message;el.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display="none",2400)}
+function saveCart(){localStorage.setItem("nexora_cart",JSON.stringify(cart));updateCartCount()}
+function updateCartCount(){document.getElementById("cartCount").textContent=cart.reduce((sum,item)=>sum+item.qty,0)}
+function renderProducts(){
+  const query=document.getElementById("search").value.toLowerCase();
+  const filtered=products.filter(p=>(activeCategory==="All"||p.category===activeCategory)&&p.name.toLowerCase().includes(query));
+  document.getElementById("productList").innerHTML=filtered.map(p=>`
+    <article class="product">
+      <img src="${p.image}" alt="${p.name}" loading="lazy">
+      <div class="product-info"><small>${p.category}</small><h3>${p.name}</h3><div class="price">${money(p.price)}</div>
+        <div class="quantity"><button aria-label="Decrease quantity" onclick="changeSelectedQty(${p.id},-1)">−</button><span id="qty-${p.id}">${selectedQty[p.id]||1}</span><button aria-label="Increase quantity" onclick="changeSelectedQty(${p.id},1)">+</button></div>
+        <button class="add-btn" onclick="addToCart(${p.id})">ADD TO SHOP +</button>
+      </div>
+    </article>`).join("")||"<p>No products found.</p>";
 }
-
-function addToCart(name) {
-  cart.push(name);
-
-  document.getElementById("cartCount").textContent = cart.length;
-
-  alert(name + " added to cart!");
+function changeSelectedQty(id,delta){selectedQty[id]=Math.max(1,(selectedQty[id]||1)+delta);document.getElementById("qty-"+id).textContent=selectedQty[id]}
+function filterProducts(category){activeCategory=category;document.getElementById("search").value="";renderProducts();document.getElementById("products").scrollIntoView({behavior:"smooth"})}
+function addToCart(id){
+  const product=products.find(p=>p.id===id);const qty=selectedQty[id]||1;const found=cart.find(item=>item.id===id);
+  if(found)found.qty+=qty;else cart.push({id,qty});
+  saveCart();toast(product.name+" added to your shop");
 }
-
-function showCart() {
-  if (cart.length === 0) {
-    alert("Your cart is empty.");
-    return;
-  }
-
-  alert(
-    "Your cart:\n\n" +
-    cart.join("\n") +
-    "\n\nTotal items: " + cart.length
-  );
+function openCart(){renderCart();document.getElementById("cartOverlay").classList.add("open")}
+function closeModal(id){document.getElementById(id).classList.remove("open")}
+function overlayClose(event,id){if(event.target.id===id)closeModal(id)}
+function renderCart(){
+  const holder=document.getElementById("cartItems");const checkout=document.getElementById("cartCheckout");
+  if(!cart.length){holder.innerHTML='<div class="empty">Your shop is empty.<br><br>Go back and add some products.</div>';checkout.style.display="none";return}
+  checkout.style.display="block";
+  holder.innerHTML=cart.map(item=>{
+    const p=products.find(x=>x.id===item.id);if(!p)return "";
+    return `<div class="cart-row"><img src="${p.image}" alt="${p.name}"><div><h4>${p.name}</h4><div class="muted">${money(p.price)} each</div><div class="qty-control"><button onclick="changeCartQty(${p.id},-1)">−</button><span>${item.qty}</span><button onclick="changeCartQty(${p.id},1)">+</button></div><button class="remove" onclick="removeFromCart(${p.id})">Remove</button></div><div class="row-price">${money(p.price*item.qty)}</div></div>`
+  }).join("");
+  document.getElementById("cartTotal").textContent=money(cart.reduce((sum,item)=>{const p=products.find(x=>x.id===item.id);return sum+(p?p.price*item.qty:0)},0));
 }
-
-renderProducts();
+function changeCartQty(id,delta){const item=cart.find(x=>x.id===id);if(!item)return;item.qty+=delta;if(item.qty<=0)cart=cart.filter(x=>x.id!==id);saveCart();renderCart()}
+function removeFromCart(id){cart=cart.filter(x=>x.id!==id);saveCart();renderCart()}
+function checkoutWhatsApp(){
+  if(!cart.length)return;
+  const name=document.getElementById("customerName").value.trim();
+  const phone=document.getElementById("customerPhone").value.trim();
+  const address=document.getElementById("customerAddress").value.trim();
+  if(!name||!phone){toast("Please enter your name and phone number");return}
+  let total=0;
+  let message="*NEXORA - NEW ORDER*%0A%0A";
+  message+="*Customer:* "+encodeURIComponent(name)+"%0A";
+  message+="*Phone:* "+encodeURIComponent(phone)+"%0A";
+  if(address)message+="*Address:* "+encodeURIComponent(address)+"%0A";
+  message+="%0A*ORDER DETAILS*%0A";
+  cart.forEach(item=>{const p=products.find(x=>x.id===item.id);if(!p)return;const line=p.price*item.qty;total+=line;message+="%0A• "+encodeURIComponent(p.name)+" x "+item.qty+" = "+encodeURIComponent(money(line))});
+  message+="%0A%0A*TOTAL: "+encodeURIComponent(money(total))+"*";
+  const url="https://wa.me/"+WHATSAPP_NUMBER+"?text="+message;
+  window.open(url,"_blank");
+}
+function openAuth(){document.getElementById("authOverlay").classList.add("open")}
+function authConfigured(){return !!supabaseClient}
+function needAuthSetup(){document.getElementById("authMessage").textContent="Login is not connected yet. Add your Supabase Project URL and anon public key in the STORE SETTINGS section of this file, then enable Google/Facebook providers in Supabase.";return false}
+async function oauthLogin(provider){
+  if(!authConfigured())return needAuthSetup();
+  const {error}=await supabaseClient.auth.signInWithOAuth({provider,options:{redirectTo:window.location.href}});
+  if(error)document.getElementById("authMessage").textContent=error.message;
+}
+async function emailLogin(event){
+  event.preventDefault();if(!authConfigured())return needAuthSetup();
+  const email=document.getElementById("authEmail").value.trim(),password=document.getElementById("authPassword").value;
+  const {error}=await supabaseClient.auth.signInWithPassword({email,password});
+  document.getElementById("authMessage").textContent=error?error.message:"Login successful.";
+}
+async function emailSignup(){
+  if(!authConfigured())return needAuthSetup();
+  const email=document.getElementById("authEmail").value.trim(),password=document.getElementById("authPassword").value;
+  if(!email||password.length<6){document.getElementById("authMessage").textContent="Enter a valid email and a password with at least 6 characters.";return}
+  const {error}=await supabaseClient.auth.signUp({email,password});
+  document.getElementById("authMessage").textContent=error?error.message:"Account created. Check your email if confirmation is enabled in Supabase.";
+}
+function updateAuthUI(session){
+  const label=document.getElementById("userLabel"),button=document.getElementById("accountButton");
+  if(session&&session.user){label.textContent=session.user.email||"Signed in";button.textContent="Logout";button.onclick=logout}
+  else{label.textContent="";button.textContent="Login";button.onclick=openAuth}
+}
+async function logout(){if(supabaseClient)await supabaseClient.auth.signOut();updateAuthUI(null);toast("Logged out")}
+renderProducts();updateCartCount();
 </script>
-
 </body>
 </html>
